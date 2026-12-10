@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role', ['admin', 'dosen', 'mahasiswa'])->default('mahasiswa');
+            $table->string('nim_nidn')->unique();
+            $table->string('kelas')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
